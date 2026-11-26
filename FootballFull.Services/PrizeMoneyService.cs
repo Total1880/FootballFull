@@ -1,10 +1,5 @@
 using FootballFull.Models;
 using FootballFull.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FootballFull.Services
 {
@@ -43,7 +38,7 @@ namespace FootballFull.Services
                     return settings.Distribution switch
                     {
                         PrizeMoneyDistribution.Equal => 1m,
-                        PrizeMoneyDistribution.Balanced => (decimal)rankWeight,
+                        PrizeMoneyDistribution.Balanced => rankWeight,
                         PrizeMoneyDistribution.TopHeavy =>
                             (decimal)rankWeight * rankWeight,
 

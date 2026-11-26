@@ -46,7 +46,8 @@ namespace FootballFull.Services
         public void RemoveClubFromCompetition(Guid clubId, Guid competitionId)
         {
             _linkRepository.Delete(clubId, competitionId);
-            foreach(var link in _clubPerCompetitions.Where(l => l.ClubId == clubId && l.CompetitionId == competitionId).ToList() ) {
+            foreach (var link in _clubPerCompetitions.Where(l => l.ClubId == clubId && l.CompetitionId == competitionId).ToList())
+            {
                 _clubPerCompetitions.Remove(link);
             }
         }
@@ -110,10 +111,11 @@ namespace FootballFull.Services
 
         public bool DeleteEverythingForClub(Guid clubId)
         {
-            foreach(var item in GetAllClubPerCompetitions().Where(cpc => cpc.ClubId == clubId).ToList())
+            foreach (var item in GetAllClubPerCompetitions().Where(cpc => cpc.ClubId == clubId).ToList())
             {
                 RemoveClubFromCompetition(item.ClubId, item.CompetitionId);
-            } return true;  
+            }
+            return true;
         }
     }
 }

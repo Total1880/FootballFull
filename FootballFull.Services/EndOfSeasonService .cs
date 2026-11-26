@@ -1,11 +1,6 @@
 using FootballFull.Models;
 using FootballFull.Services.Interfaces;
 using OlavFramework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FootballFull.Services
 {
@@ -239,7 +234,7 @@ namespace FootballFull.Services
             else
             {
                 _trainerService.CreateRandomTrainer(clubId, countryId);
-                    
+
                 _clubPerCompetitionService.AddClubToCompetition(
                     clubId,
                     lowestCompetition.Id);

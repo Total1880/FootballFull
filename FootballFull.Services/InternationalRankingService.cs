@@ -1,7 +1,6 @@
 ﻿using FootballFull.Models;
 using FootballFull.Repositories.Interfaces;
 using FootballFull.Services.Interfaces;
-using OlavFramework;
 
 namespace FootballFull.Services
 {
@@ -45,7 +44,7 @@ namespace FootballFull.Services
                 throw new InvalidOperationException("International competition settings not found.");
 
             if (fixture.HomeScore == fixture.AwayScore)
-               throw new NotImplementedException("Draws are not supported in international competitions.");
+                throw new NotImplementedException("Draws are not supported in international competitions.");
 
             var winner = fixture.HomeScore > fixture.AwayScore ? fixture.HomeTeamId : fixture.AwayTeamId;
             var loser = fixture.HomeScore > fixture.AwayScore ? fixture.AwayTeamId : fixture.HomeTeamId;
@@ -71,7 +70,7 @@ namespace FootballFull.Services
                 _ranking.Rows.Add(newRow);
             }
 
-            if(!_ranking.Rows.Any(_ => _.YearDetails.Any(_ => _.ClubId == loser && _.Year == year)))
+            if (!_ranking.Rows.Any(_ => _.YearDetails.Any(_ => _.ClubId == loser && _.Year == year)))
             {
                 var newRow = new ClubInternationalRankingRow
                 {

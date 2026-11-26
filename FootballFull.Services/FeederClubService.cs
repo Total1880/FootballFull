@@ -1,11 +1,5 @@
-﻿using FootballFull.Models;
-using FootballFull.Services.Interfaces;
+﻿using FootballFull.Services.Interfaces;
 using OlavFramework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using static FootballFull.Models.Competition;
 
 namespace FootballFull.Services
@@ -23,15 +17,15 @@ namespace FootballFull.Services
         }
         public void AnalyzeFeederClubs()
         {
-            
+
             var parents = _clubService.GetClubs()
                 .Where(c => c.FeederClubId.HasValue)
                 .ToList();
             foreach (var parent in parents)
             {
                 //if(true)
-                if(parent.ConsecutiveLossSeasons >= 2 && parent.Balance < Configuration.YearlyCostFeederClub)
-                    {
+                if (parent.ConsecutiveLossSeasons >= 2 && parent.Balance < Configuration.YearlyCostFeederClub)
+                {
                     _competitionRulesService.AddExtraPromotionPlace(
                         _clubPerCompetitionService.GetCompetitionsForClub(parent.FeederClubId.Value).First(_ => _.Type == CompetitionType.League).Id,
                         parent.FeederClubId.Value

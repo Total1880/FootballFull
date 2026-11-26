@@ -7,5 +7,5 @@ public enum SettingsChoice
     AutoAddCompetitionThreshold,
     AutoAddFeederClub,
     PrizeMoneyPerCompetition,
-        Back
+    Back
 }

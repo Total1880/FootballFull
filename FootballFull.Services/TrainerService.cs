@@ -1,7 +1,6 @@
 ﻿using FootballFull.Models;
 using FootballFull.Repositories.Interfaces;
 using FootballFull.Services.Interfaces;
-using System.Collections.Generic;
 
 namespace FootballFull.Services
 {

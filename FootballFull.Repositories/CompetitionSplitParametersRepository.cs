@@ -1,11 +1,6 @@
 ﻿using FootballFull.Models;
 using FootballFull.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace FootballFull.Repositories
 {
@@ -23,7 +18,7 @@ namespace FootballFull.Repositories
                 PropertyNameCaseInsensitive = true
             };
         }
-        public void Add(CompetitionSplitParameters item)    
+        public void Add(CompetitionSplitParameters item)
         {
             var items = Load();
 

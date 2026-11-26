@@ -1,5 +1,4 @@
 ﻿using FootballFull.Models;
-using FootballFull.Services;
 using FootballFull.Services.Interfaces;
 
 namespace FootballFullEditor.ConsoleUI
@@ -146,7 +145,7 @@ namespace FootballFullEditor.ConsoleUI
             }
 
             var clubToDelete = list[index - 1];
-            if(clubToDelete.FeederClubId != null)
+            if (clubToDelete.FeederClubId != null)
             {
                 var feederClub = _clubService.GetClubById((Guid)clubToDelete.FeederClubId);
                 _clubService.Delete(feederClub.Id);
@@ -154,7 +153,7 @@ namespace FootballFullEditor.ConsoleUI
             }
             _clubService.Delete(clubToDelete.Id);
 
-            if(_clubService.FindParentClub(clubToDelete.Id) != null) { }
+            if (_clubService.FindParentClub(clubToDelete.Id) != null) { }
 
             Console.WriteLine($"Club '{clubToDelete.Name}' deleted. Press any key to continue...");
             Console.ReadKey();
@@ -263,7 +262,7 @@ namespace FootballFullEditor.ConsoleUI
                     Console.WriteLine("Feeder Club Deleted.");
                 }
             }
-            else if(feederClub.Id != Guid.Empty) 
+            else if (feederClub.Id != Guid.Empty)
             {
                 _clubService.Update(feederClub);
                 Console.WriteLine("Feeder Club updated.");

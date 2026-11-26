@@ -84,7 +84,7 @@ namespace FootballFull.Services
         public bool DeleteAllFeederClubsForThisCountry(Guid countryId)
         {
             var clubs = _clubRepository.Load().Where(c => c.CountryId == countryId && (c.FeederClubId != null || c.FeederClubId != Guid.Empty)).ToList();
-            foreach(var club in clubs)
+            foreach (var club in clubs)
             {
                 _clubRepository.Delete((Guid)club.FeederClubId);
                 club.FeederClubId = null;

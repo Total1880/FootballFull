@@ -55,7 +55,7 @@ namespace FootballFull.Services
                     if (playerSettings.AutoAddCompetitionThreshold < options.CurrentLowestTierClubCount - 2)
                     {
                         var numberOfClubs = options.CurrentLowestTierClubCount - playerSettings.AutoAddCompetitionThreshold;
-                        _gameUI.ShowMessage("New Competition",$"{_competitionService.GetCompetitionById(_endOfSeasonService.CreateLowerDivision(countryId, numberOfClubs, association)).Name} Is now active", true);
+                        _gameUI.ShowMessage("New Competition", $"{_competitionService.GetCompetitionById(_endOfSeasonService.CreateLowerDivision(countryId, numberOfClubs, association)).Name} Is now active", true);
 
                         return true;
                     }

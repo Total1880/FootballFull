@@ -1,11 +1,5 @@
 ﻿using FootballFull.Models;
-using FootballFull.Services;
 using FootballFull.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FootballFullEditor.ConsoleUI
 {
@@ -38,7 +32,7 @@ namespace FootballFullEditor.ConsoleUI
                         AddSplitParameter();
                         break;
                     case ConsoleKey.D:
-                        DeleteSplitParameter(); 
+                        DeleteSplitParameter();
                         break;
                     case ConsoleKey.E:
                         EditSplitParameter();
@@ -109,7 +103,8 @@ namespace FootballFullEditor.ConsoleUI
 
             Console.Write("Enter name: ");
             var name = Console.ReadLine();
-            if (!string.IsNullOrWhiteSpace(name)) {
+            if (!string.IsNullOrWhiteSpace(name))
+            {
                 var csp = new CompetitionSplitParameters { Name = name };
                 _competitionSplitParametersService.Add(csp);
             }

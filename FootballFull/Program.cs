@@ -1,6 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
-using FootballFull.Models;
 using FootballFull.ConsoleUI;
+using FootballFull.Models;
 using FootballFull.Repositories;
 using FootballFull.Repositories.Interfaces;
 using FootballFull.Services;

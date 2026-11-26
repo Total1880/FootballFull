@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-
-namespace FootballFull.Models
+﻿namespace FootballFull.Models
 {
     public class ClubInternationalRanking
     {

@@ -12,9 +12,9 @@ namespace FootballFull.Services
         private readonly IClubPerCompetitionService _clubPerCompetitionService;
 
         public StrengthService(
-            IClubService clubService, 
-            ICompetitionService competitionService, 
-            IClubLeagueCompetitionService clubLeagueCompetitionService, 
+            IClubService clubService,
+            ICompetitionService competitionService,
+            IClubLeagueCompetitionService clubLeagueCompetitionService,
             IClubPerCompetitionService clubPerCompetitionService)
         {
             _clubService = clubService;

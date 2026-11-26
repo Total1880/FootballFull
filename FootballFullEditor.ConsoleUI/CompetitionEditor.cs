@@ -1,5 +1,4 @@
 ﻿using FootballFull.Models;
-using FootballFull.Services;
 using FootballFull.Services.Interfaces;
 
 namespace FootballFullEditor.ConsoleUI
@@ -145,7 +144,7 @@ namespace FootballFullEditor.ConsoleUI
                 CountryId = countryId,
                 Type = type
             };
-            if(type == Competition.CompetitionType.ParentCompetition)
+            if (type == Competition.CompetitionType.ParentCompetition)
             {
                 AddCompetitionToParent(competition);
             }
@@ -304,7 +303,7 @@ namespace FootballFullEditor.ConsoleUI
 
         private void DeleteCompetitionSplitParameter(Competition comp)
         {
-            for(int i = 0; i < comp.SplitParameters.Count; i++)
+            for (int i = 0; i < comp.SplitParameters.Count; i++)
             {
                 var csp = comp.SplitParameters[i];
                 Console.WriteLine($"{i + 1}. {csp.Name}");

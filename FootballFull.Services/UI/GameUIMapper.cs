@@ -92,14 +92,16 @@ internal static class GameUIMapper
 
     public static CompetitionHistoryViewModel CompetitionHistory(IList<CompetitionSeasonHistory> competitionSeasonHistories)
     {
-        var vm = new CompetitionHistoryViewModel { 
-            Rows = competitionSeasonHistories.Select(_=> new CompetitionHistoryRowViewModel
+        var vm = new CompetitionHistoryViewModel
+        {
+            Rows = competitionSeasonHistories.Select(_ => new CompetitionHistoryRowViewModel
             {
                 Year = _.Year,
                 CompetitionName = _.CompetitionName,
                 ChampionClubName = _.ChampionClubName,
                 RunnerUpClubName = _.RunnerUpClubName
-            }).ToList()};
+            }).ToList()
+        };
 
         return vm;
     }
@@ -134,8 +136,8 @@ internal static class GameUIMapper
         vm.AutoAddClub = settings.AutoAddClub;
         vm.AutoAddCompetition = settings.AutoAddCompetition;
         vm.AutoAddFeederClub = settings.AutoAddFeederClub;
-        
-        foreach( var competition in competitions)
+
+        foreach (var competition in competitions)
         {
             vm.PrizeMoneyPerCompetition.Add(competition.Name, settings.PrizeMoneyPerCompetition.FirstOrDefault(_ => _.Key == competition.Id).Value);
         }

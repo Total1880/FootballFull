@@ -1,5 +1,4 @@
 using FootballFull.Models;
-using FootballFull.Repositories;
 using FootballFull.Services.Interfaces;
 using FootballFull.Services.UI;
 using OlavFramework;

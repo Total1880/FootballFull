@@ -1,6 +1,6 @@
 ﻿using FootballFull.Models;
-using FootballFull.Services.Interfaces;
 using FootballFull.Repositories.Interfaces;
+using FootballFull.Services.Interfaces;
 
 namespace FootballFull.Services
 {

@@ -3,7 +3,6 @@ using FootballFull.Services.UI;
 using FootballFull.Services.UI.ViewModels;
 using OlavFramework;
 using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace FootballFull.ConsoleUI
 {

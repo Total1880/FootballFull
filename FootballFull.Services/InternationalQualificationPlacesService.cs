@@ -1,12 +1,6 @@
 ﻿using FootballFull.Models;
 using FootballFull.Services.Interfaces;
 using OlavFramework;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static FootballFull.Models.Competition;
 
 namespace FootballFull.Services
 {

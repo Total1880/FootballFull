@@ -43,8 +43,8 @@ namespace OlavFramework
         public static decimal NewClubCost = 10000;
 
         // Je basisfolder (de standaard data)
-    //    private static readonly string BaseDataPath =
-    //        @"C:\Users\olavh\source\repos\Total1880\FootballFull\data";
+        //    private static readonly string BaseDataPath =
+        //        @"C:\Users\olavh\source\repos\Total1880\FootballFull\data";
 
         private static readonly string BaseDataPath =
     @"C:\Users\olavh\source\repos\FootballFull\data";
@@ -81,7 +81,7 @@ namespace OlavFramework
             }
         }
 
-        public static bool PeriodicSave( int year)
+        public static bool PeriodicSave(int year)
         {
             if (string.IsNullOrWhiteSpace(DataRoot))
                 return false;

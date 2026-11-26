@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FootballFull.Services.UI.ViewModels
+﻿namespace FootballFull.Services.UI.ViewModels
 {
     public class PlayerCompetitionSettingsViewModel
     {
@@ -12,6 +6,6 @@ namespace FootballFull.Services.UI.ViewModels
         public bool AutoAddClub;
         public bool AutoAddCompetition;
         public int AutoAddCompetitionThreshold;
-        public bool AutoAddFeederClub ;
+        public bool AutoAddFeederClub;
     }
 }
