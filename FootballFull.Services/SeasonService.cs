@@ -820,11 +820,6 @@ chosenCompetitionIndex <= competitions.Count)
             _clubLeagueCompetitionService.SaveFullClubLeagueCompetitions(_clubLeagueCompetitions);
         }
 
-        public Trainer UserTrainer(Guid userClubId)
-        {
-            return _trainers.First(_ => _.ClubId == userClubId);
-        }
-
         public void SaveGame()
         {
             _clubService.SaveAll(_clubs);
@@ -835,11 +830,6 @@ chosenCompetitionIndex <= competitions.Count)
             _saveDataService.SaveData.Year = _year;
             _saveDataService.Save();
             Configuration.PeriodicSave(_year);
-        }
-
-        public Trainer NewTrainer(Guid clubId, DateTime date)
-        {
-            return _trainerService.NewTrainer(clubId, _clubs, _clubLeagueCompetitions, date);
         }
 
         private void UpdateNewsMessages()

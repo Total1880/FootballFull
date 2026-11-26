@@ -52,6 +52,7 @@ services.AddSingleton<IFeederClubService, FeederClubService>();
 services.AddSingleton<IInternationalCompetitionSettingsService, InternationalCompetitionSettingsService>();
 services.AddSingleton<IInternationalQualificationPlacesService, InternationalQualificationPlacesService>();
 services.AddSingleton<IPlayerCompetitionSettingsService, PlayerCompetitionSettingsService>();
+services.AddSingleton<INameService, NameService>();
 services.AddSingleton<IGameUI, ConsoleGameUI>();
 
 
@@ -94,7 +95,7 @@ services.AddSingleton<IRepository<InternationalCompetitionSettings>>(
 services.AddSingleton<IRepository<PlayerCompetitionSettings>>(
     _ => new PlayerCompetitionSettingsRepository(Path.Combine(Configuration.DataRoot, "PlayerCompetitionSettings.json")));
 
-services.AddSingleton<INameRepository>(
+services.AddSingleton<IRepository<Name>>(
     _ => new NameRepository());
 
 var provider = services.BuildServiceProvider();

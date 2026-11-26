@@ -1,39 +1,83 @@
 ﻿using FootballFull.Models;
 using FootballFull.Repositories.Interfaces;
+using System.Text.Json;
 
 namespace FootballFull.Repositories
 {
-    public class NameRepository : INameRepository
+    public class NameRepository : IRepository<Name>
     {
-        private IList<Name> _firstNames;
-        private IList<Name> _lastNames;
-        public string GetRandomFirstName(Guid CountryId)
-        {
-            _firstNames = new List<Name>();
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Noah" });
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Arthur" });
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Jules" });
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Louis" });
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Liam" });
-            _firstNames.Add(new Name { TypeName = TypeName.FirstName, Value = "Rémus" });
+        private readonly string _path;
+        private readonly JsonSerializerOptions _options;
 
-            var value = Random.Shared.Next(0, _firstNames.Count);
-            return _firstNames[value].Value;
+        public NameRepository(string path = "data/Names.json")
+        {
+            _path = path;
+            _options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                PropertyNameCaseInsensitive = true
+            };
         }
 
-        public string GetRandomLastName(Guid CountryId)
+        public void Add(Name item)
         {
-            _lastNames = new List<Name>();
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Peeters" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Janssens" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Maes" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Jacobs" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Willems" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Mertens" });
-            _lastNames.Add(new Name { TypeName = TypeName.LastName, Value = "Hendrickx" });
+            var items = Load();
 
-            var value = Random.Shared.Next(0, _lastNames.Count);
-            return _lastNames[value].Value;
+            items.Add(item);
+            Save(items);
+        }
+
+        public IList<Name> Create(IList<Name> itemList, bool full = false)
+        {
+            if (full)
+            {
+                Save(itemList);
+                return itemList;
+            }
+
+            var list = Load();
+
+            foreach (var comp in itemList)
+            {
+                list.Add(comp);
+            }
+
+            Save(list);
+            return itemList;
+        }
+
+        public void Delete(Guid id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IList<Name> Load()
+        {
+            if (File.Exists(_path))
+            {
+                var json = File.ReadAllText(_path);
+                var list = JsonSerializer.Deserialize<List<Name>>(json, _options);
+                if (list != null)
+                    return list;
+            }
+
+            return new List<Name>();
+        }
+
+        public void Update(Name updateItem)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void Save(IList<Name> items)
+        {
+            var json = JsonSerializer.Serialize(items, _options);
+
+            var dir = Path.GetDirectoryName(_path);
+            if (!string.IsNullOrWhiteSpace(dir) && !Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+
+            File.WriteAllText(_path, json);
         }
     }
 }

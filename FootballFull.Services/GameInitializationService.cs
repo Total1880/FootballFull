@@ -29,6 +29,7 @@ namespace FootballFull.Services
         private readonly IFootballAssociationsService _footballAssociationsService;
         private readonly ICompetitionRulesService _competitionRulesService;
         private readonly IInternationalCompetitionSettingsService _internationalCompetitionSettingsService;
+        private readonly INameService _nameService;
         private readonly IGameUI _gameUI;
 
         public GameInitializationService(
@@ -42,6 +43,7 @@ namespace FootballFull.Services
             IFootballAssociationsService footballAssociationsService,
             ICompetitionRulesService competitionRulesService,
             IInternationalCompetitionSettingsService internationalCompetitionSettingsService,
+            INameService nameService,
             IGameUI gameUI)
         {
             _seasonService = seasonService;
@@ -54,6 +56,7 @@ namespace FootballFull.Services
             _footballAssociationsService = footballAssociationsService;
             _competitionRulesService = competitionRulesService;
             _internationalCompetitionSettingsService = internationalCompetitionSettingsService;
+            _nameService = nameService;
             _gameUI = gameUI;
         }
 
@@ -63,6 +66,7 @@ namespace FootballFull.Services
 
             if (isNew)
             {
+                Names();
                 ResetStrength();
                 CreateTrainers();
                 InitializeStarterCompetition(userCountryId);
@@ -84,6 +88,40 @@ namespace FootballFull.Services
                 : _seasonService.InitializeInternationalGames(currentDate.Year, currentDate, true);
 
             return new GameInitializationResult(userCountryId, year, currentDate, nextSeasonDate, fixtures, cupFixtures, internationalFixtures, associations);
+        }
+
+        private void Names()
+        {
+            var belgiumId = _countryService.GetCountries().First(c => c.Name == "Belgium").Id;
+            var englishId = _countryService.GetCountries().First(c => c.Name == "Engeland").Id;
+            var names = new List<Name>
+            {
+                new Name { TypeName = TypeName.FirstName, Value = "Noah", CountryId = belgiumId },
+                new Name { TypeName = TypeName.FirstName, Value = "Arthur", CountryId = belgiumId },
+                new Name { TypeName = TypeName.FirstName, Value = "Jules", CountryId = belgiumId },
+                new Name { TypeName = TypeName.FirstName, Value = "Louis", CountryId = belgiumId },
+                new Name { TypeName = TypeName.FirstName, Value = "Liam", CountryId = belgiumId },
+                new Name { TypeName = TypeName.FirstName, Value = "Rémus", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Peeters", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Janssens", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Maes", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Jacobs", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Willems", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Mertens", CountryId = belgiumId },
+                new Name { TypeName = TypeName.LastName, Value = "Hendrickx", CountryId = belgiumId },
+
+                new Name { TypeName = TypeName.FirstName, Value = "Muhammad", CountryId = englishId },
+                new Name { TypeName = TypeName.FirstName, Value = "Noah", CountryId = englishId },
+                new Name { TypeName = TypeName.FirstName, Value = "Leo", CountryId = englishId },
+                new Name { TypeName = TypeName.FirstName, Value = "Luca", CountryId = englishId },
+                new Name { TypeName = TypeName.FirstName, Value = "Arthur", CountryId = englishId },
+                new Name { TypeName = TypeName.LastName, Value = "Smith", CountryId = englishId },
+                new Name { TypeName = TypeName.LastName, Value = "Jones", CountryId = englishId },
+                new Name { TypeName = TypeName.LastName, Value = "Taylor", CountryId = englishId },
+                new Name { TypeName = TypeName.LastName, Value = "Brown", CountryId = englishId },
+                new Name { TypeName = TypeName.LastName, Value = "Williams", CountryId = englishId },
+            };
+            _nameService.CreateListOfNames(names);
         }
 
         private void InitializeInternationalCompetitionSettings()
@@ -207,7 +245,7 @@ namespace FootballFull.Services
                 if (_trainerService.GetByClubId(clubId) != null)
                     continue;
 
-                trainers.Add(_trainerService.CreateRandomTrainer(clubId));
+                trainers.Add(_trainerService.CreateRandomTrainer(clubId, _clubService.GetClubById(clubId).CountryId));
             }
 
             _trainerService.SaveAll(trainers);

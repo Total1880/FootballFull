@@ -231,15 +231,15 @@ namespace FootballFull.Services
                 parent.LastSeasonFinancialResult.CreateFeederClubCost = Configuration.CostCreateFeederClub;
 
                 _clubService.Update(parent);
-                _trainerService.CreateRandomTrainer(feederClub.Id);
+                _trainerService.CreateRandomTrainer(feederClub.Id, countryId);
                 _clubPerCompetitionService.AddClubToCompetition(
                     feederClub.Id,
                     lowestCompetition.Id);
             }
             else
             {
-                _trainerService.CreateRandomTrainer(clubId);
-
+                _trainerService.CreateRandomTrainer(clubId, countryId);
+                    
                 _clubPerCompetitionService.AddClubToCompetition(
                     clubId,
                     lowestCompetition.Id);
@@ -370,7 +370,7 @@ namespace FootballFull.Services
 
             _clubService.Add(club);
 
-            _trainerService.CreateRandomTrainer(club.Id);
+            _trainerService.CreateRandomTrainer(club.Id, countryId);
 
             return club;
         }

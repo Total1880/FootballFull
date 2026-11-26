@@ -9,18 +9,18 @@ namespace FootballFull.Services
     {
         private readonly IRepository<Trainer> _trainerRepository;
         private readonly IRepository<Competition> _competitionRepository;
-        private readonly INameRepository _nameRepository;
+        private readonly INameService _nameService;
         private IList<Trainer>? _trainers;
         private IList<NewsMessage> _newsMessages;
         private IList<Competition> _topLeagues;
 
         public IList<NewsMessage> NewsMessages => _newsMessages;
 
-        public TrainerService(IRepository<Trainer> trainerRepository, INameRepository nameRepository, IRepository<Competition> competitionRepository)
+        public TrainerService(IRepository<Trainer> trainerRepository, INameService nameService, IRepository<Competition> competitionRepository)
         {
             _trainerRepository = trainerRepository;
             _competitionRepository = competitionRepository;
-            _nameRepository = nameRepository;
+            _nameService = nameService;
 
             _newsMessages = new List<NewsMessage>();
             _topLeagues = _competitionRepository.Load().Where(c => c.Tier == 1 && c.Type == Competition.CompetitionType.League).ToList();
@@ -45,7 +45,7 @@ namespace FootballFull.Services
             return _trainerRepository.Create(trainers).Count == trainers.Count;
         }
 
-        public Trainer CreateRandomTrainer(Guid clubId)
+        public Trainer CreateRandomTrainer(Guid clubId, Guid CountryId)
         {
             var newTrainer = new Trainer
             {
@@ -54,8 +54,8 @@ namespace FootballFull.Services
                 ClubId = clubId,
                 Motivation = Random.Shared.Next(0, 5),
                 TacticalSkill = Random.Shared.Next(0, 5),
-                Name = _nameRepository.GetRandomFirstName(new Guid()),
-                LastName = _nameRepository.GetRandomLastName(new Guid())
+                Name = _nameService.GetRandomFirstName(CountryId),
+                LastName = _nameService.GetRandomLastName(CountryId)
             };
 
             _trainerRepository.Add(newTrainer);
@@ -68,12 +68,12 @@ namespace FootballFull.Services
             _trainerRepository.Create(trainers, true);
         }
 
-        public Trainer NewTrainer(Guid clubId, IList<Club> clubs, IList<ClubLeagueCompetition> clubLeagueCompetitions, DateTime date)
+        public Trainer NewTrainer(Guid clubId, IList<Club> clubs, IList<ClubLeagueCompetition> clubLeagueCompetitions, DateTime date, Guid CountryId)
         {
             var existingTrainer = _trainers.FirstOrDefault(_ => _.ClubId == clubId);
             if (existingTrainer != null)
                 existingTrainer.ClubId = Guid.Empty;
-            var newTrainer = CreateRandomTrainer(clubId);
+            var newTrainer = CreateRandomTrainer(clubId, CountryId);
             AssignTrainer(clubId, newTrainer, date, clubs, clubLeagueCompetitions);
             _trainers.Add(newTrainer);
             return newTrainer;
@@ -130,7 +130,7 @@ namespace FootballFull.Services
 
             if (trainer == null)
             {
-                trainer = NewTrainer(club.Id, clubs, clubLeagueCompetitions, date);
+                trainer = NewTrainer(club.Id, clubs, clubLeagueCompetitions, date, club.CountryId);
                 message.Message += $"They found a new trainer, {trainer.Name} {trainer.LastName}";
             }
             else
