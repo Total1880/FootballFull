@@ -437,6 +437,7 @@ namespace FootballFull.Services
             _currentDate = new DateTime(_year, 7, 1);
             _newSeasonDate = _currentDate.AddYears(1);
 
+            _seasonService.InitializeNewSeason(_year);
             _strengthService.RecalculateCompetitionStrengths(_year);
             _fixtures = _fixtureService.Generate(_clubPerCompetitionService.GetAllClubPerCompetitions(), _currentDate);
             _cupFixtures = _seasonService.InitializeNationalCups(_currentDate);
